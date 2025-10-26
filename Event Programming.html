@@ -1,0 +1,88 @@
+<!-- Luke, 9/11/2025 -->
+ <!-- DOCTYPE this is the first tag on the page and it tells the browser that this is an HTML5 page -->
+<!DOCTYPE html>
+<!-- The html tag goes next -->
+ <html>
+<!-- the head section has info for the browser and search engine -->
+ <head>
+    <title>CSC102 Home Page</title>
+    <!-- Link to the CSS file -->
+   <link rel="stylesheet" href="Style new project.css">
+   <script src ="Checker.js" defer></script>
+
+    <meta charset="UTF-8">
+    <meta aname = "viewport" content = "width=device-width, intial-scale=1.0" />
+    <title>Event-Drivin Meme Mover</title>
+    <style>
+      body{
+        font-family: system-ui;
+        background: linear-gradient(180deg #f7f9c, #eef3ff);
+        color: #118271;
+        margin: 0;
+        padding: 24px;
+      }
+      .app {max-width: 900px, margin: 0 auto;}
+      h1 {margin: 0 0 8px 0; font-size: 28px; font-weight: 800;}
+      p.subtitle {margin: 0 0 24px 0; color: #374151; }
+      .panel {background: #fff; border: 1px solid #e5e7eb; border-radius: 16px;
+      padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0,.05);}
+      .control {display: flex; gap: 12px; flex-wrap: wrap; align-items: center;}
+      button {padding: 10px 16px; border: none; border-radius: 999px; font-weight: 700; cursor: pointer;}
+      #startBtn {background: #10b981; color white; }
+      #startBtn:disabled, #stopBtn:disabled {opacity: 0.5; cursor: not-allowed}
+      #stopBtm {background: #ef444; color: white; }
+      #statusArea {margin-top: 8px; font-size: 14px; color: #1f2937; min-height: 20px; }
+      .stage {position: relative; height: 350px; border-radius: 16px; border: 2px dashed #c7d2fe;
+      background: #eef2ff; overflow: hidden; }
+      #meme {position: absolute; width: 140px; height: 140px; top: 0; left: 0;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15); border-radius: 16px; object-fit: cover; user-select: none; pointer-events: none;}
+      form {display: grid, grid-template-columns: 140px 1fr auto; gap: 8px; align-items: center; }
+      input[type="text"], input[type="number"] {padding: 10px, 12px, border: 1px solid #d1d5db; border-radius: 10px; }
+      .submitBtn {background: #3b82f6; color: #fff; border: none; border-radius: 10px; padding: 10px 16px; font-weight: 700; cursor: pointer;}
+      #formFeedback {margin-top: 8px; color: #111827; font-size: 14px; min-height: 20px}
+      .note {color: #4b5563; font-size: 12px; margin-top: 8px; }
+    </style>
+
+
+ </head>
+
+ <!-- the body section holds the text and images that we want to show to the user-->
+  <body>
+    <!-- Link to the landing page -->
+   <nav>
+    <a href="Landing Page.html">Home</a>
+   </nav>
+
+<div class = "app">
+  <h1> Event-Drivin Meme Mover</h1>
+  <p class="subtitle">Click<strong>Start</strong> to make the mem roam.Click<strong>Stop</strong> to freeze it.</p>
+  <div class ="panel">
+    <div class = "controls">
+      <button id = "startBtn" onclick="handleStartClick()"> Start</button>
+      <button id = "stopBtn" onclick="handleStopClick()" disabled> Stop</button> 
+    </div>
+    <div id = "statisArea"></div>
+  </div>
+  <div class = "panel stage">
+    <img id = "memeImage" src = "YEA GOJO.jpg" alt="Meme" />
+  </div>
+  <div class = "panel">
+    <h2> Form; Palindrome Check & Speed</h2>
+    <form id = "configForm" onsubmit="return handleConfigSubmit()">
+      <label for ="palText"><strong>Text:</strong></label>
+      <input type = "text" id = "palText" placeholder="racecar" />
+      <button class = "submitBtn" type = "submit">Check & Apply</button>
+      <label for = "speed" classs = "note"><strong>Speed(px/step):</strong></label>
+      <input type = "number" id = "speed" name = "speed" value = "6" min = "1" max = "40"/>
+      <div class="note">Submitting the form check palindrome and updates speed. </div>
+    </form>
+    <div id="formFeedback"></div>
+  </div>
+  <p class="note"> Tip: In VS code, right click theis file and choose Open with Live Server.</p>
+</div>
+<script src="app.js"></script>
+
+
+
+  </body>
+ </html>

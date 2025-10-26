@@ -1,0 +1,30 @@
+/* External CSS: Main Styling File */
+body {
+    font-family: 'Times New Roman', Times, serif;
+    margin: 40px;
+    background-color: beige;
+}
+
+h1 {
+    color: blanchedalmond;
+}
+
+table {
+    border-collapse: collapse;
+    width: 80%;
+    background: pink;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: center;
+}
+
+th{
+    background-color: beige
+}
+
+tr:hover {
+    background-color: aliceblue
+}
